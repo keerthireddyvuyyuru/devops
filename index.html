@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Counter (0–10 Only)</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+        }
+
+        #increase {
+            background-color: green;
+        }
+
+        #decrease {
+            background-color: red;
+        }
+
+        #reset {
+            background-color: gray;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        button:disabled {
+            background-color: lightgray;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 id="count">0</h1>
+
+        <button id="increase">Increase</button>
+        <button id="decrease">Decrease</button>
+        <button id="reset">Reset</button>
+    </div>
+
+    <script>
+        let counter = 0;
+
+        const countDisplay = document.getElementById("count");
+        const increaseBtn = document.getElementById("increase");
+        const decreaseBtn = document.getElementById("decrease");
+        const resetBtn = document.getElementById("reset");
+
+        function updateDisplay() {
+            countDisplay.innerText = counter;
+
+            // Disable buttons at limits
+            increaseBtn.disabled = counter >= 10;
+            decreaseBtn.disabled = counter <= 0;
+        }
+
+        increaseBtn.addEventListener("click", function() {
+            if (counter < 10) {
+                counter++;
+                updateDisplay();
+            }
+        });
+
+        decreaseBtn.addEventListener("click", function() {
+            if (counter > 0) {
+                counter--;
+                updateDisplay();
+            }
+        });
+
+        resetBtn.addEventListener("click", function() {
+            counter = 0;
+            updateDisplay();
+        });
+
+        // Initialize state on page load
+        updateDisplay();
+    </script>
+
+</body>
+</html>
